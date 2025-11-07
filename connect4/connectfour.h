@@ -1,9 +1,7 @@
 #ifndef CONNECTFOUR_H
 #define CONNECTFOUR_H
 
-#include "../Game.h"
-#include <vector>
-#include <string>
+#include "../neededheaders.h"
 using namespace std;
 class Connect4 : public Game {
 private:
@@ -26,11 +24,11 @@ private:
 public:
     Connect4(string playerName = "Player");
 
+    void showLogo() override;
     void showRules() override;
     void start() override;
     void reset() override;
     void display() const override;
-    string getName() const override { return "Connect 4"; }
 };
 
 #endif

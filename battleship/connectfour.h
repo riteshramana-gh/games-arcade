@@ -24,6 +24,7 @@ private:
 public:
     Connect4(string playerName = "Player");
 
+    void showLogo() override;
     void showRules() override;
     void start() override;
     void reset() override;

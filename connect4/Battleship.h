@@ -1,13 +1,7 @@
 #ifndef BATTLESHIP_H
 #define BATTLESHIP_H
 
-#include "Game.h"
-#include <vector>
-#include <string>
-#include <cstdlib>
-#include <ctime>
-#include <iostream>
-#include <limits>
+#include "../neededheaders.h"
 
 class Battleship : public Game {
 private:
@@ -39,12 +33,14 @@ public:
     Battleship(std::string playerName = "Player");
 
     // --- Core Gameplay Functions ---
+    void showLogo() override;
     void showRules() override;
     void start() override;
     void reset() override;
 
     // --- Board Display Override (called by cout << *this) ---
     void display() const override;  // just calls drawBoardsSideBySide()
+    string getName() const override { return "Battleship"; }
 };
 
 #endif // BATTLESHIP_H

@@ -8,12 +8,15 @@
 
 #include "../neededheaders.h"
 
-namespace HandCricket{
+namespace handcricket
+{
     // ===== Abstraction =====
-    class Player {
+    class Player
+    {
     protected:
         string name;
         int score;
+
     public:
         Player(string n) : name(n), score(0) {}
         virtual ~Player() = default;
@@ -25,40 +28,44 @@ namespace HandCricket{
         string getName() const { return this->name; }
 
         // ===== Operator Overloading =====
-        friend ostream& operator<<(ostream& os, const Player& p);
+        friend ostream &operator<<(ostream &os, const Player &p);
+    };
+    // ===== Inheritance =====
+    class HumanPlayer : public Player
+    {
+    public:
+        HumanPlayer(string n) : Player(n) {}
+        int getMove() override;
+    };
+
+    class ComputerPlayer : public Player
+    {
+    public:
+        ComputerPlayer(string n) : Player(n) {}
+        int getMove() override;
+    };
+
+    // ===== Encapsulation =====
+    class HandCricket : public Game
+    {
+    private:
+        Player *player1;
+        Player *player2;
+        const int MAX_BALLS = 6;
+
+    public:
+        HandCricket(Player *p1, Player *p2);
+        HandCricket(){}
+        void playInnings(Player *batsman, Player *bowler);
+        void play();
+
+        void showLogo() override;
+        void display() const override;
+        void start() override;
+        ~HandCricket() {}
+        void showRules() override;
+        void reset() override;
+        string getName() const override { return "Hand Cricket"; }
     };
 }
-
-
-// ===== Inheritance =====
-class HumanPlayer : public HandCricket::Player {
-public:
-    HumanPlayer(string n) : HandCricket::Player(n) {}
-    int getMove() override;
-};
-
-class ComputerPlayer : public HandCricket::Player {
-public:
-    ComputerPlayer(string n) : HandCricket::Player(n) {}
-    int getMove() override;
-};
-
-// ===== Encapsulation =====
-class HandCricket : public Game {
-private:
-    HandCricket::Player* player1;
-    HandCricket::Player* player2;
-    const int MAX_BALLS = 6;
-
-public:
-    HandCricket(HandCricket::Player* p1, HandCricket::Player* p2);
-    void playInnings(HandCricket::Player* batsman, HandCricket::Player* bowler);
-    void play();
-    void start() override;
-    ~HandCricket(){}
-    void showRules() override;
-    void reset() override;
-    string getName() const override { return "Hand Cricket"; }
-};
-
 #endif

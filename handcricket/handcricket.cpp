@@ -2,14 +2,16 @@
 // LOHITH KUMAR - CS24B1015
 #include "handcricket.h"
 
+namespace handcricket{
 // ===== Operator Overloading =====
 ostream& operator<<(ostream& os, const Player& p) {
     os << p.name << " scored " << p.score << " runs.";
     return os;
 }
+}
 
 // ===== Player Methods =====
-int HumanPlayer::getMove() {
+int handcricket::HumanPlayer::getMove() {
     int n;
     cout << this->name << ", enter your number (1-6): ";
     cin >> n;
@@ -20,20 +22,19 @@ int HumanPlayer::getMove() {
     return n;
 }
 
-int ComputerPlayer::getMove() {
+int handcricket::ComputerPlayer::getMove() {
     int n = (rand() % 6) + 1;
     cout << this->name << " chose: " << n << "\n";
     return n;
 }
 
 // ===== HandCricket Methods =====
-HandCricket::HandCricket(Player* p1, Player* p2) {
+handcricket::HandCricket::HandCricket(Player* p1, Player* p2) {
     this->player1 = p1;
     this->player2 = p2;
     srand(time(0));
 }
-
-void HandCricket::playInnings(Player* batsman, Player* bowler) {
+void handcricket::HandCricket::playInnings(Player* batsman, Player* bowler) {
     batsman->resetScore();
     cout << "\n" << batsman->getName() << " is batting!\n";
     for (int ball = 1; ball <= this->MAX_BALLS; ++ball) {
@@ -54,7 +55,7 @@ void HandCricket::playInnings(Player* batsman, Player* bowler) {
          << batsman->getScore() << "\n";
 }
 
-void HandCricket::play() {
+void handcricket::HandCricket::play() {
     cout << "HAND CRICKET: SUPER OVER\n";
 
     // First innings
@@ -75,7 +76,32 @@ void HandCricket::play() {
         cout << "It's a draw!\n";
 }
 
-void HandCricket::start(){
+void handcricket::HandCricket::showLogo() {
+    string logo[] = {
+"  _    _                 _     _____      _      _        _    ",
+" | |  | |               | |   / ____|    (_)    | |      | |   ",
+" | |__| | __ _ _ __   __| |  | |     _ __ _  ___| | _____| |_  ",
+" |  __  |/ _` | '_ \\ / _` |  | |    | '__| |/ __| |/ / _ \\ __| ",
+" | |  | | (_| | | | | (_| |  | |____| |  | | (__|   <  __/ |_  ",
+" |_|  |_|\\__,_|_| |_|\\__,_|   \\_____|_|  |_|\\___|_|\\_\\___|\\__| ",
+"                                                                ",
+"                      H A N D   C R I C K E T                   "};
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+    for (const string& line : logo) {
+        cout << GREEN << line << RESET << endl;
+        sleep_for_ms(100);
+
+};
+
+}
+
+void handcricket::HandCricket::display() const {
+}
+void handcricket::HandCricket::start(){
     srand(time(0));
     this->showRules();
     HumanPlayer p1("You");
@@ -87,7 +113,7 @@ void HandCricket::start(){
 
 }
 
-void HandCricket::showRules() {
+void handcricket::HandCricket::showRules() {
     cout << "=== HAND CRICKET RULES ===\n";
     cout << "1. Each player gets to bat for a maximum of " 
          << this->MAX_BALLS << " balls.\n";
@@ -98,7 +124,7 @@ void HandCricket::showRules() {
     cout << "==========================\n";
 }
 
-void HandCricket::reset() {
+void handcricket::HandCricket::reset() {
     this->player1->resetScore();
     this->player2->resetScore();
 }

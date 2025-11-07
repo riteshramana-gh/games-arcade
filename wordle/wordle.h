@@ -94,6 +94,8 @@ public:
     Wordle();
     void run();
     void display() const override;
+
+    void showLogo() override;
     void start() override;
     void showRules() override;
     void reset() override;

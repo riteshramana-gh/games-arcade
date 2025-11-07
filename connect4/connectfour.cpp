@@ -1,5 +1,5 @@
 #include "connectfour.h"
-#include "leaderboard.h"
+#include "../leaderboard.h"
 #include <iostream>
 #include <thread>
 #include <chrono>
@@ -28,6 +28,25 @@ using namespace std;
 Connect4::Connect4(string playerName)
     : Game("Connect4", playerName, 0), currentPlayer('X') {
     reset();
+}
+
+void Connect4::showLogo() {
+    string logo[] = {
+        "  ____                            _    _                ",
+        " / ___|___  _ __  _   _ _ __ ___ | |  | | ___  ___ ___  ",
+        "| |   / _ \\| '_ \\| | | | '_ ` _ \\| |  | |/ _ \\/ __/ __| ",
+        "| |__| (_) | | | | |_| | | | | | | |__| |  __/\\__ \\__ \\ ",
+        " \\____\\___/|_| |_|\\__,_|_| |_| |_|\\____/ \\___||___/___/ ",
+        "                                                       "};
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");   
+#endif
+    for (const string& line : logo) {
+        cout << GREEN << line << RESET << endl;
+        sleep_for_ms((100));
+    }
 }
 
 void Connect4::showRules() {
@@ -180,7 +199,7 @@ int Connect4::getBestMove() {
 void Connect4::start() {
     showRules();
     cout << "Press Enter to continue...";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.ignore((numeric_limits<streamsize>::max)(), '\n');
 
     while (true) {
         cout << *this;
@@ -193,15 +212,15 @@ void Connect4::start() {
             if (!cin || !makeMove(col)) {
                 cout << RED << "❌ Invalid move. Try again." << RESET << endl;
                 cin.clear();
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                this_thread::sleep_for(chrono::milliseconds(700));
+                cin.ignore((numeric_limits<streamsize>::max)(), '\n');
+                sleep_for_ms((700));
                 continue;
             }
         } else {
             cout << CYAN << "\nAI is thinking..." << RESET << endl;
             int aiCol = getBestMove();
             makeMove(aiCol);
-            this_thread::sleep_for(chrono::milliseconds(700));
+            sleep_for_ms((700));
         }
 
         if (checkWin(currentPlayer)) {
@@ -220,7 +239,7 @@ void Connect4::start() {
 
             cout << CYAN << "\n📊 Current " << gameName << " Leaderboard:\n" << RESET;
             cout << lb;  // ✅ nicely prints leaderboard using overloaded <<
-            this_thread::sleep_for(chrono::milliseconds(1000));
+            sleep_for_ms((1000));
             break;
         }
 
@@ -236,8 +255,4 @@ void Connect4::start() {
 
 void Connect4::display() const {
     drawBoard();
-}
-
-void Connect4::resetBoard() {
-    reset();
 }

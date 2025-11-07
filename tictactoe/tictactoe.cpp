@@ -8,18 +8,11 @@
 #include "tictactoe.h"
 using namespace std;
 
-void clearScreen() {
-#ifdef _WIN32
-    system("cls");
-#else
-    system("clear");
-#endif
-}
 
 
 
 // ===== Tictactoe methods =====
-Tictactoe::Tictactoe() {
+ttt::Tictactoe::Tictactoe() {
     for (int i=0; i<3; i++)
         for (int j=0; j<3; j++)
             a[i][j] = -1;
@@ -27,7 +20,7 @@ Tictactoe::Tictactoe() {
     srand(time(0));
 }
 
-void Tictactoe::display() const {
+void ttt::Tictactoe::display() const {
     cout << "\n";
     for (int i=0; i<3; i++) {
         cout << " ";
@@ -42,14 +35,14 @@ void Tictactoe::display() const {
     cout << "\n";
 }
 
-bool Tictactoe::makeMove(int r, int c) {
+bool ttt::Tictactoe::makeMove(int r, int c) {
     if (r < 0 || r > 2 || c < 0 || c > 2) return false;
     if (a[r][c] != -1) return false;
     a[r][c] = currentp;
     return true;
 }
 
-bool Tictactoe::checkWin() const {
+bool ttt::Tictactoe::checkWin() const {
     int p = currentp;
     for (int i=0; i<3; i++)
         if (a[i][0]==p && a[i][1]==p && a[i][2]==p) return true;
@@ -60,18 +53,18 @@ bool Tictactoe::checkWin() const {
     return false;
 }
 
-bool Tictactoe::checkDraw() const {
+bool ttt::Tictactoe::checkDraw() const {
     for (int i=0; i<3; i++)
         for (int j=0; j<3; j++)
             if (a[i][j]==-1) return false;
     return true;
 }
 
-void Tictactoe::switchPlayer() {
+void ttt::Tictactoe::switchPlayer() {
     currentp = (currentp==0)?1:0;
 }
 
-void Tictactoe::menu(){
+void ttt::Tictactoe::menu(){
     cout << "===== TIC TAC TOE =====\n";
     cout << "1. Player vs Player\n";
     cout << "2. Player vs Computer\n";
@@ -79,12 +72,12 @@ void Tictactoe::menu(){
     cout << "Enter your choice: ";
 }
 
-void Tictactoe::start(){
+void ttt::Tictactoe::start(){
 
     int choice;
     cin >> choice;
 
-    Tictactoe board;
+    ttt::Tictactoe board;
     Player* p0 = nullptr;
     Player* p1 = nullptr;
 
@@ -105,7 +98,11 @@ void Tictactoe::start(){
             cout << "Invalid option.\n";
     }
 
-    clearScreen();
+    #ifdef _WIN32
+    system("cls");
+    #else
+    system("clear");
+    #endif
     cout << board;
 
     while (true) {
@@ -119,7 +116,11 @@ void Tictactoe::start(){
             continue;
         }
 
-        clearScreen();
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
         cout << board;
 
         if (board.checkWin()) {
@@ -139,7 +140,31 @@ void Tictactoe::start(){
     delete p1;
 }
 
-void Tictactoe::showRules() {
+void ttt::Tictactoe::showLogo() {
+    string logo[] = {
+"  _______ _        _______             _______          ",
+" |__   __(_)      |__   __|           |__   __|         ",
+"    | |   _  ___     | | __ _  ___ ___  | | ___   ___   ",
+"    | |  | |/ _ \\    | |/ _` |/ __/ _ \\ | |/ _ \\ / _ \\  ",
+"    | |  | |  __/    | | (_| | (_|  __/ | | (_) |  __/  ",
+"    |_|  |_|\\___|    |_|\\__,_|\\___\\___| |_|\\___/ \\___|  ",
+"                                                        ",
+"                     T I C   T A C   T O E              "
+};
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+    for (int i = 0; i < 7; i++)
+    {
+        cout << "\033[35m"<< logo[i] << RESET << endl;
+        sleep_for_ms(100);
+    }
+}
+
+
+void ttt::Tictactoe::showRules() {
     std::cout << "Tic Tac Toe Rules:\n";
     cout << "1. The game is played on a 3x3 grid.\n";
     cout << "2. Player 0 uses '0' and Player 1 uses '1'.\n";
@@ -148,7 +173,7 @@ void Tictactoe::showRules() {
     cout << "5. If all cells are filled and no player has 3 in a row, the game is a draw.\n";
 }
 
-void Tictactoe::reset(){
+void ttt::Tictactoe::reset(){
     for (int i=0; i<3; i++)
         for (int j=0; j<3; j++)
             a[i][j] = -1;
@@ -156,7 +181,7 @@ void Tictactoe::reset(){
 }
 
 
-
+namespace ttt {
 // ===== Operator Overloading =====
 ostream& operator<<(ostream& os, const Tictactoe& b) {
     os << "\n";
@@ -173,16 +198,16 @@ ostream& operator<<(ostream& os, const Tictactoe& b) {
     os << "\n";
     return os;
 }
-
+}
 // ===== Player methods =====
-pair<int,int> HumanPlayer::getMove() {
+pair<int,int> ttt::HumanPlayer::getMove() {
     int r, c;
     cout << "Enter your move (row col): ";
     cin >> r >> c;
     return {r, c};
 }
 
-pair<int,int> ComputerPlayer::getMove() {
+pair<int,int> ttt::ComputerPlayer::getMove() {
     int r, c;
     do {
         r = rand() % 3;
@@ -191,3 +216,4 @@ pair<int,int> ComputerPlayer::getMove() {
     cout << "Computer chooses (" << r << ", " << c << ")\n";
     return {r, c};
 }
+

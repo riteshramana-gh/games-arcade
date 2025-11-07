@@ -73,6 +73,12 @@ public:
 
     void play() ;
     
+    void display() const override {
+        const_cast<Minesweeper*>(this)->display(false);
+    }
+
+    void showLogo() override;
+    
     void start() override;
 
     void showRules() override;

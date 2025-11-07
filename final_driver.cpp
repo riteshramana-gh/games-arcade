@@ -2,7 +2,7 @@
 // final_driver.cpp
 // Main driver to select and play different games
 // 
-//  TO COMPILE : 
+//  TO COMPILE : linux 
 // g++ final_driver.cpp \
 // tictactoe/tictactoe.cpp \
 // handcricket/handcricket.cpp \
@@ -13,6 +13,17 @@
 // rockpaperscissors/rps.cpp \
 // -o arcade.exe -std=c++17 -Wall
 // 
+// WINDOWS :
+// g++ `
+// final_driver.cpp `
+// tictactoe/tictactoe.cpp `
+// handcricket/handcricket.cpp `
+// minesweeper/minesweeper.cpp `
+// battleship/Battleship.cpp `
+// connect4/connectfour.cpp `
+// wordle/wordle.cpp `
+// rockpaperscissors/rps.cpp `
+// -o arcade.exe -std=c++17 -Wall
 
 
 
@@ -21,10 +32,30 @@
 #include <vector>
 #include <memory>
 #include <thread>
+
 #include <chrono>
 #include <cstdlib>
 #include <conio.h>  // Windows getch()
-#define CLEAR "cls"
+
+#ifdef _WIN32
+#include <windows.h>
+#define CLEAR_CMD "cls"
+#else
+#include <unistd.h>
+#define CLEAR_CMD "clear"
+#endif
+
+inline void clearScreen() {
+    system(CLEAR_CMD);
+}
+
+#ifdef _WIN32
+#include <windows.h>
+#define sleep_for_ms(x) Sleep(x)
+#else
+#include <unistd.h>
+#define sleep_for_ms(x) usleep((x) * 1000)
+#endif
 
 
 #include "Game.h"
@@ -32,7 +63,7 @@
 #include "handcricket/handcricket.h"
 #include "minesweeper/minesweeper.h"
 #include "battleship/Battleship.h"
-#include "connect4/connectfour.h"
+#include "battleship/connectfour.h"
 #include "wordle/wordle.h"
 #include "rockpaperscissors/rps.h"
 // #include "game2048.h"
@@ -41,26 +72,39 @@
 using namespace std;
 
 void showAnimatedTitle() {
-    system(CLEAR);
-    string title = "🕹️  MINI - GAMES  ARCADE  🎯";
-    for (char c : title) {
-        cout << c << flush;
-        this_thread::sleep_for(chrono::milliseconds(60));
+    string title[] = {
+        "     █████╗ ██████╗  ██████╗ █████╗ ██████╗ ███████╗",
+        "    ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔══██╗██╔════╝",
+        "    ███████║██████╔╝██║     ███████║██║  ██║█████╗  ",
+        "    ██╔══██║██╔══██╗██║     ██╔══██║██║  ██║██╔══╝  ",
+        "    ██║  ██║██║  ██║╚██████╗██║  ██║██████╔╝███████╗",
+        "    ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═════╝ ╚══════╝",
+        "                                                     ",
+        "             ★ WELCOME TO THE ARCADE ★               "
+    };
+
+    clearScreen();
+
+    for (const auto& line : title) {
+        cout << line << endl;
+        sleep_for_ms(200); // platform-safe sleep
     }
-    cout << "\n\n";
-    this_thread::sleep_for(chrono::milliseconds(400));
+
+    sleep_for_ms(500);
+    clearScreen();
 }
 
-void clearScreen() {
-    system(CLEAR);
-}
 
 int main() {
     vector<unique_ptr<Game>> games;
-    games.push_back(make_unique<Tictactoe>());
-    games.push_back(make_unique<Minesweeper>());
-    games.push_back(make_unique<Battleship>());
-    games.push_back(make_unique<Wordle>());
+    games.push_back(make_unique<ttt::Tictactoe>());//correct
+    games.push_back(make_unique<handcricket::HandCricket>()); //correct
+    games.push_back(make_unique<Minesweeper>(9,9,10)); //correct
+    games.push_back(make_unique<Battleship>("Player")); //correct
+    games.push_back(make_unique<Connect4>()); //correct
+    games.push_back(make_unique<Wordle>()); // correct
+    games.push_back(make_unique<rps>());//correct
+
 
     showAnimatedTitle();
 
@@ -81,10 +125,12 @@ int main() {
     }
 
     clearScreen();
+    
     cout << "Starting " << games[choice - 1]->getName() << "...\n";
-    this_thread::sleep_for(chrono::milliseconds(600));
+    sleep_for_ms(600);
     clearScreen();
 
+    games[choice - 1]->showLogo();
     games[choice - 1]->showRules();
     games[choice - 1]->start();
 

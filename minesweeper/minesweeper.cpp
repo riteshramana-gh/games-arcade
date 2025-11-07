@@ -148,6 +148,30 @@ void Minesweeper::play() {
         cout << "\n💥 You hit a mine! Game over.\n";
 }
 
+void Minesweeper::showLogo() {
+    vector<string> logo = {
+        "███╗   ███╗██╗███╗   ██╗███████╗███████╗",
+        "████╗ ████║██║████╗  ██║██╔════╝██╔════╝",
+        "██╔████╔██║██║██╔██╗ ██║█████╗  ███████╗",
+        "██║╚██╔╝██║██║██║╚██╗██║██╔══╝  ╚════██║",
+        "██║ ╚═╝ ██║██║██║ ╚████║███████╗███████║",
+        "╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝",
+        "           MINESWEEPER                  "
+    };
+
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+    for (const string& line : logo) {
+        cout << GREEN << line << RESET << endl;
+        sleep_for_ms(100);
+
+};
+
+    }
+
 void Minesweeper::start() {
         play();
         display(true);

@@ -20,6 +20,7 @@ public:
     void displayChoices();
     void determineWinner();
 
+    void showLogo() override;
     void display() const override;
     void start() override;
     void showRules() override;
